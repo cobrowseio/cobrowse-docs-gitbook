@@ -45,7 +45,7 @@ A complete set of claims looks like this:
 }
 ```
 
-The [`policy` claim](../json-web-tokens-jwts/jwt-policies) gives full access to the `members` resource. Set `role` to `null` as provisioning takes its permissions from the policy rather than from a user role.
+The [`policy` claim](../json-web-tokens-jwts/jwt-policies.md) gives full access to the `members` resource. Set `role` to `null` as provisioning takes its permissions from the policy rather than from a user role.
 
 The claims are signed using **RS256** with a private key that you should keep safe. Save the public key in [your Cobrowse account](https://cobrowse.io/dashboard/settings/integrations) so Cobrowse can verify the token is authentic.
 
