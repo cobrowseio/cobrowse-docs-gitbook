@@ -37,6 +37,23 @@ Follow these steps to generate your JWT:
 3. Sign your claims object using your private key downloaded from step 1. Find a range of JWT signing libraries at [https://jwt.io/](https://jwt.io/). (Video guide below.)
 4. Add the JWT as a query parameter to the [IFrame source URL](../custom-iframe-embeds.md), or pass it to the [Agent JS API](../agent-sdk/).
 
+### Generate a JWT from the command line
+
+To try out JWT authentication before writing your own signing code, you can generate a JWT with our [`cobrowse-enterprise`](https://www.npmjs.com/package/cobrowse-enterprise) command line tool. You'll need [Node.js](https://nodejs.org/) installed.
+
+```sh
+npx cobrowse-enterprise@latest jwt \
+  --issuer your_cobrowse_license_key \
+  --subject joe@example.com \
+  --display-name 'Joe Example' \
+  --role agent \
+  --private-key-file your-private-key.pem \
+  --expires 60
+```
+
+The tool prints a signed JWT containing the claims described above. `--issuer` and `--subject` are required. `--expires` is the number of minutes until the JWT expires, and defaults to 60. To limit the scope of the JWT, pass a [policy](./jwt-policies.md) as JSON with `--policy`, or from a file with `--policy-file`.
+
+
 ### Step-by-step guidance
 
 We recorded a video showing the complete steps to generate a RS256 private key, use it to sign a JSON object with the required claims, and use it as a query parameter to automatically authenticate the specified user. &#x20;
