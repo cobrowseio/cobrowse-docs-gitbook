@@ -42,7 +42,7 @@ Follow these steps to generate your JWT:
 To try out JWT authentication before writing your own signing code, you can generate a JWT with our [`cobrowse-enterprise`](https://www.npmjs.com/package/cobrowse-enterprise) command line tool. You'll need [Node.js](https://nodejs.org/) installed.
 
 ```sh
-npx cobrowse-enterprise jwt \
+npx cobrowse-enterprise@latest jwt \
   --issuer your_cobrowse_license_key \
   --subject joe@example.com \
   --display-name 'Joe Example' \
