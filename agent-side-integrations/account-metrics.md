@@ -45,7 +45,7 @@ Drag across the chart to zoom into a shorter range, and select **Reset zoom** to
 | Round trip time      | Average time for a message to travel from the agent to the device and back  |
 | Agent latency        | Average network latency on the agent's side                                 |
 | Device latency       | Average network latency on the device's side                                |
-| Session restore time | Average time taken to restore a session after its connection was lost       |
+| Session restore time | Average time from page or app load until the SDK is started during an active session. High values can mean other code is delaying the SDK. |
 | Agent reconnects     | Number of times an agent's connection was lost and restored                 |
 | Device reconnects    | Number of times a device's connection was lost and restored                 |
 | Session failures     | Sessions that failed to connect, or lost contact with the device            |
