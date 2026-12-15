@@ -48,53 +48,29 @@ Select Edit Policies and change Permitted Users to "Admin Approved users are pre
 
 ![Select Admin approved users are pre-authorized to enable access to users.](<../../../.gitbook/assets/Screenshot 2021-09-20 at 15.34.17.png>)
 
-## Managing access using Salesforce Profiles
-
-If you manage access using Salesforce Profiles within your organisation to access Cobrowse.io then follow the steps below. If you instead require Permission Sets, skip to the next section.
-
-Next select Manage Profiles from the Profiles section of the Manage page display.
-
-![Select Manage Profiles to allow user profiles access to Cobrowse.io.](<../../../.gitbook/assets/Screenshot 2021-09-20 at 15.36.40.png>)
-
-Within the Manage Profiles options select System Administrator and other profiles (e.g. Standard User) and then Save.
-
-Search Cobrowse.io in the App Launcher search bar again and go back to the dashboard by selecting either option.
-
-The Cobrowse.io dashboard should now be visible to permitted profiles.
-
 ## Managing access using Salesforce Permission Sets
 
-If you manage access using Salesforce Permission Sets, then follow the instructions below. Otherwise, use the previous section to enable Cobrowse.io using Salesforce Profiles.
+Each user needs two Permission Sets: one that gives them access to the CobrowseIOWebApp and one that determines their role in Cobrowse.io
 
-{% hint style="warning" %}
-Due to an underlying Salesforce restriction, you need to clone the Permission Sets that are shipped with our App when it is installed in order to enabled them.
+First, create a permission set to grant access to the app. In Setup, go to Permission Sets and click New. Call it "Cobrowse Access" (or any label that doesn't start with "Cobrowse.io"), set License to --None-- and save.
+
+![Create the Cobrowse Access Permission Set.](<../../../.gitbook/assets/salesforce-create-cobrowse-access-permission-set.png>)
+
+Next, go back to the App Manager and manage the CobrowseIOWebApp again. Select Manage Permission Sets and add your Cobrowse Access Permission Set.
+
+![Add the Cobrowse Access Permission Set to the CobrowseIOWebApp.](<../../../.gitbook/assets/salesforce-manage-permission-sets.png>)
+
+Finally, assign each user who needs Cobrowse.io the Cobrowse Access Permission Set, along with either Cobrowse.io Agent or Cobrowse.io Admin.
+
+![Assign the Permission Sets to the user.](<../../../.gitbook/assets/salesforce-assign-permission-sets.png>)
+
+Cobrowse.io will now appear for your agents and admins.
+
+{% hint style="info" %}
+For backwards compatibility, users with a profile called "System Administrator" are automatically given Admin access in your Cobrowse.io account. This only works for users whose Salesforce language is English.
+
+Already using cloned Cobrowse.io Permission Sets? That setup is still supported and you can find out more in [Salesforce: using cloned Permission Sets](https://support.cobrowse.io/salesforce-using-cloned-permission-sets).
 {% endhint %}
-
-To do this, go to your organisation's Permission Sets tab and Clone the Cobrowse.io Agent and Cobrowse.io Admin Permission Sets.
-
-{% hint style="warning" %}
-**Note: you may change the name of the cloned permission sets, but you should not make any other changes.**
-{% endhint %}
-
-This will mean that two Permission Sets for both Cobrowse.io Agent and Cobrowse.io Admin appear, this is expected.
-
-![Click the Clone button on the Permission Sets and save them without changing anything else.](<../../../.gitbook/assets/Screenshot 2021-09-14 at 16.42.46.png>)
-
-Go back to the App Manager and manage CobrowseIOWebApp again. Select Manage Permission Sets and add both of the cloned Cobrowse.io Agent and Cobrowse.io Admin Permission Sets to the App. The correct ones are the ones that are able to be added, the non-cloned ones will show an error message.
-
-![Add the cloned Permission Sets to the CobrowseIOWebApp, leave the original in place.](<../../../.gitbook/assets/Screenshot 2021-09-14 at 16.44.57.png>)
-
-Next, simply add the relevant Permission Sets to the Profiles or Users who you wish to access Cobrowse.io.
-
-{% hint style="danger" %}
-Make sure to correctly add the appropriate Permission Set (either Admin or Agent).
-
-If your users have custom user profiles, then you need to add **both** **the** **original** **and** **cloned** Permission Set to your users, e.g. Cobrowse.io Agent and Cobrowse.io Agent (cloned) Permission Sets for each agent who does not have admin rights.
-{% endhint %}
-
-![Add the Permission Sets to the correct Users (or Profiles)](<../../../.gitbook/assets/Screenshot 2021-09-14 at 16.46.41.png>)
-
-The Cobrowse.io application will now appear to your agents and admins who have been granted the correct permissions.
 
 ## Sidebar widget placement
 
@@ -155,6 +131,6 @@ Still on v1? Start with [Migrating from legacy to v2](migrating-from-legacy-to-v
 
 ### Granting multiple users Cobrowse.io Admin role permissions
 
-As part of the install, you may need to grant multiple users the Admin role permissions within Cobrowse.io, e.g. so that they can see all agents' session history. This should happen automatically, but if it does not work then it can also be done manually.
+As part of the install, you may need to grant multiple users the Admin role permissions within Cobrowse.io, e.g. so that they can see all agents' session history. Users with a profile called "System Administrator" are given Admin access automatically, as long as their Salesforce language is English. Other users need to be given Admin access manually.
 
-Simply go the User's profile within Salesforce via Setup then Users and Users again. Select the User and inspect their Permission Set Assignments. Edit Assignments and add the Cobrowse.io Admin permission set to their profile. They will then have Cobrowse.io Admin rights which can be verified in the Cobrowse.io Dashboard.
+Simply go the User's profile within Salesforce via Setup then Users and Users again. Select the User and inspect their Permission Set Assignments. Edit Assignments and add the Cobrowse.io Admin permission set. They will then have Cobrowse.io Admin rights which can be verified in the Cobrowse.io Dashboard.
