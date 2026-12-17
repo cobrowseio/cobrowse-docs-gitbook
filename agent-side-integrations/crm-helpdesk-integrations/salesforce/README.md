@@ -133,4 +133,4 @@ Still on v1? Start with [Migrating from legacy to v2](migrating-from-legacy-to-v
 
 As part of the install, you may need to grant multiple users the Admin role permissions within Cobrowse.io, e.g. so that they can see all agents' session history. Users with a profile called "System Administrator" are given Admin access automatically, as long as their Salesforce language is English. Other users need to be given Admin access manually.
 
-Simply go the User's profile within Salesforce via Setup then Users and Users again. Select the User and inspect their Permission Set Assignments. Edit Assignments and add the Cobrowse.io Admin permission set. They will then have Cobrowse.io Admin rights which can be verified in the Cobrowse.io Dashboard.
+Simply go to the User's profile within Salesforce via Setup then Users and Users again. Select the User and inspect their Permission Set Assignments. Edit Assignments and add the Cobrowse.io Admin permission set. They will then have Cobrowse.io Admin rights which can be verified in the Cobrowse.io Dashboard.
